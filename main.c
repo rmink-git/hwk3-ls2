@@ -8,23 +8,18 @@
  * Usage: ls2 <path> [exact-match-pattern]
  */
 int main(int argc, char* argv[]) {
-	// stack stores the lines to print out
-	stack_t *s = initstack();
+	if (argc == 2){
+		modeOne(argv[1], 0);
+	}
+	else if (argc == 3){
+		stack_t *stack = initstack();
 
-	push(s, "Hello1");
-	push(s, "Hello2");
-	push(s, "Hello3");
+		modeTwo(argv[1], argv[2], 0, stack);
 
-	// print stack
-	printstack(s);
-
-	char *top = pop(s);
-	printf("Top of stack: %s\n", top);
-
-	// print stack
-	printstack(s);
-
-	// free stack
-	freestack(s);
-	return 0;
+		printstack(stack);
+		freestack(stack);
+	}
+	else{
+		printf("Usage: ./ls2 <path> [exact-match-pattern]\n");
+	}
 }
